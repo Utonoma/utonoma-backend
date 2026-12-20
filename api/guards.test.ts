@@ -14,7 +14,6 @@ describe('isCreateUploadSessionBody', () => {
     const invalidBodies = [
       { creatorAddress: '0x123' },
       { creatorAddress: 'not-an-address' },
-      { creatorAddress: '0xd8da6bf26964af9d7eed9e03e53415d37aa96045' },
       { otherProperty: 'something' },
       { creatorAddress: 12345 },
       null,

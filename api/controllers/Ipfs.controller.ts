@@ -15,7 +15,7 @@ import {
   updateUploadStatus,
   updateMetadataCid,
   updateContentCid
-} from '../../infrastructure/db.js'
+} from '../../infrastructure/db/db.js'
 import { logger } from "../../shared/logger.js"
 import { createWriteStream } from 'fs';
 import path from 'path';

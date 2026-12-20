@@ -1,15 +1,20 @@
-import { Bytes32, CreatePendingUploadParams } from '../types.js'
+import { Bytes32, CreatePendingUploadParams } from '../../types.js'
 
 import { 
   Pool, 
   QueryResultRow,
   Client
 } from 'pg'
+import { logger } from '../../shared/logger.js'
+import { eventBus } from '../eventBus.js'
 import dotenv from 'dotenv'
-import { logger } from '../shared/logger.js'
-import { eventBus } from '../infrastructure/eventBus.js'
 
-dotenv.config();
+dotenv.config({
+  path:
+    process.env.NODE_ENV === 'test'
+      ? '.env.test'
+      : '.env'
+})
 
 export type UploadStatus = "PENDING" | "CONFIRMED" | "DISMISSED";
 

@@ -2,7 +2,7 @@ import { ethers } from 'ethers'
 import dotenv from 'dotenv'
 //import db to initiate an instance of the eventBus so you can listen for events
 //from the db via de the event bus
-import { db } from '../infrastructure/db.js'
+import { db } from '../infrastructure/db/db.js'
 import { eventBus } from '../infrastructure/eventBus.js'
 import { 
   uploadJsonToIpfsService,
@@ -14,7 +14,12 @@ import { convertIpfsCidToBytes32 } from '../shared/utils/ipfs.utils.js'
 import { ShortVideoRow } from '../api/db.js'
 import { setTimeout } from 'timers/promises'
 
-dotenv.config()
+dotenv.config({
+  path:
+    process.env.NODE_ENV === 'test'
+      ? '.env.test'
+      : '.env'
+})
 
 try {
   const readyShortVideos = await db.getShortVideosInReadyState()

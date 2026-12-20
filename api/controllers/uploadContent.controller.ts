@@ -1,5 +1,5 @@
 import { Request, Response } from 'express'
-import { db } from '../../infrastructure/db.js'
+import { db } from '../../infrastructure/db/db.js'
 import { 
   ApiResponse,
   ApiError,
@@ -22,8 +22,8 @@ import {
   videoQueue
 } from '../../infrastructure/queue/video.queue.js'
 import { eventBus } from '../../infrastructure/eventBus.js'
-import { ShortVideoRow } from '../../infrastructure/db.js' 
-import DOMPurify from 'isomorphic-dompurify'
+import { ShortVideoRow } from '../../infrastructure/db/db.js' 
+import { sanitizeUserInput } from '../../shared/utils/sanitizeHtml.utils.js'
 import { simulateIpfsCid } from '../../shared/utils/ipfs.utils.js'
 import { CreateUploadSessionBody } from '../types.js'
 import { guards } from '../guards.js'
@@ -340,7 +340,7 @@ export const uploadShortVideoMetadata = async (
     }
 
     const metadataFilePath = path.join(os.tmpdir(), randomUUID() + '.json')
-    const sanitizedMetadata = DOMPurify.sanitize(JSON.stringify({    
+    const sanitizedMetadata = sanitizeUserInput(JSON.stringify({    
       shortVideoTitle,
       shortVideoDescription
     }))

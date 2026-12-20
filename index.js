@@ -7,7 +7,12 @@ import FormData from "form-data";
 import dotenv from "dotenv";
 import cors from 'cors';
 
-dotenv.config();
+dotenv.config({
+  path:
+    process.env.NODE_ENV === 'test'
+      ? '.env.test'
+      : '.env'
+})
 const app = express()
 app.use(cors())
 

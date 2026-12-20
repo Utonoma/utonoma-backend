@@ -1,4 +1,3 @@
-import dotenv from "dotenv"
 import { 
   PinataPinJsonResponse, 
   VideoMetadata,
@@ -8,7 +7,6 @@ import { Readable } from "node:stream";
 import FormData from 'form-data'
 import axios from "axios"
 
-dotenv.config();
 const PINATA_PIN_JSON_URL: URL = new URL("https://api.pinata.cloud/pinning/pinJSONToIPFS");
 const PINATA_PIN_FILE_URL = 'https://api.pinata.cloud/pinning/pinFileToIPFS'
 const PINATA_JWT = process.env.PINATA_JWT;

@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: utonoma-backend-postgres-test
+    environment: 
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: utonoma
+    ports:
+      - "5435:5432"
+    volumes:
+      - ../schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    
+  redis:
+    image: redis:8
+    container_name: utonoma-backend-redist-test
+    ports:
+      - "6382:6379"

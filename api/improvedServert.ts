@@ -5,7 +5,7 @@ import {
   createPendingUpload,
   updateUploadStatus,
   createUploadEntryWithNoData
-} from '../infrastructure/db.js'
+} from '../infrastructure/db/db.js'
 import {
   VideoMetadata, 
   PinataPinJsonPayload, 

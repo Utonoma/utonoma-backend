@@ -1,5 +1,5 @@
 import { Worker } from 'bullmq'
-import { db } from '../infrastructure/db.js'
+import { db } from '../infrastructure/db/db.js'
 import { videoUtils } from '../shared/utils/videoUtils.js'
 import path from 'path'
 import os from 'os'
