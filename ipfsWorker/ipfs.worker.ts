@@ -7,11 +7,11 @@ import { eventBus } from '../infrastructure/eventBus.js'
 import { 
   uploadJsonToIpfsService,
   uploadVideoToIpfsService
-} from '../api/services/ipfs.service.js'
+} from '../infrastructure/ipfs.js'
 import fs from 'node:fs/promises'
 import { createReadStream } from 'fs'
 import { convertIpfsCidToBytes32 } from '../shared/utils/ipfs.utils.js'
-import { ShortVideoRow } from '../api/db.js'
+import { ShortVideoRow } from '../infrastructure/db/db.js'
 import { setTimeout } from 'timers/promises'
 
 dotenv.config({
