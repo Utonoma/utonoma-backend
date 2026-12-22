@@ -7,11 +7,10 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "start": "node index.js",
-    "dev": "ts-node-dev --respawn --transpile-only api/improvedServert.ts",
-    "newDev": "tsx --watch api/server.ts",
-    "workers": "tsx --watch workers/video.worker.ts",
-    "ipfsWorker": "tsx --watch workers/ipfs.worker.ts",
+    "start": "concurrently -k -n api,video,ipfs -c blue,magenta,cyan \"npm:start:api\" \"npm:start:video\" \"npm:start:ipfs\"",
+    "start:api": "tsx --env-file=.env.test --watch api/server.ts",
+    "start:video": "tsx --env-file=.env.test --watch videoWorker/video.worker.ts",
+    "start:ipfs": "tsx --env-file=.env.test --watch ipfsWorker/ipfs.worker.ts",
     "test": "jest"
   },
   "jest": {
